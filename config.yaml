@@ -1,0 +1,41 @@
+# ASR WebSocket Server Configuration
+
+# vLLM Server Configuration
+vllm:
+  api_base: "http://localhost:8000/v1"
+  model: "Qwen/Qwen3-ASR-1.7B"
+  api_key: "null"
+# WebSocket Server Configuration
+websocket:
+  host: "0.0.0.0"
+  port: 8001
+  ping_interval: 30
+  ping_timeout: 10
+
+# ASR Service Configuration
+asr:
+  max_tokens: 256 
+  temperature: 0.0
+  language: null  # null for auto-detection
+  prompt: null
+
+# Audio Configuration
+audio:
+  sample_rate: 24000
+  format: "wav"
+  max_duration: 600  # Maximum audio duration in seconds
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "json"
+
+# CORS Configuration (for browser clients)
+cors:
+  enabled: true
+  allow_origins:
+    - "*"
+  allow_methods:
+    - "*"
+  allow_headers:
+    - "*"
