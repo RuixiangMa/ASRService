@@ -1,0 +1,66 @@
+# ASR WebSocket Server Configuration
+
+# vLLM Server Configuration
+vllm:
+  api_base: "http://localhost:8000/v1"
+  model: "microsoft/VibeVoice-ASR"
+  api_key: "null"
+# WebSocket Server Configuration
+websocket:
+  host: "0.0.0.0"
+  port: 8001
+  ping_interval: 30
+  ping_timeout: 10
+
+# ASR Service Configuration
+asr:
+  max_tokens: 256 
+  temperature: 0.0
+  language: null  # null for auto-detection
+  prompt: null
+
+# Hotwords Configuration
+hotwords:
+  enabled: true
+  # Hotwords list, comma-separated, automatically appended to each transcription request
+  # Supported scenarios:
+  # - Person names: "John Smith, Sarah Johnson, Wang Wei"
+  # - Technical terms: "Machine Learning, Deep Learning, Transformer"
+  # - Domain vocabulary: "hypertension, diabetes, myocardial infarction"
+  words: "hypertension, diabetes, myocardial infarction, ECG, echocardiogram"
+  # Or use list format:
+  # words:
+  #   - "hypertension"
+  #   - "diabetes"
+  #   - "myocardial infarction"
+
+# System Prompt Configuration
+system_prompt:
+  enabled: true
+  # System prompt to define the transcription assistant role
+  # Examples:
+  # - Medical: "You are a medical transcription assistant. Use accurate medical terminology."
+  # - Meeting: "You are a meeting transcription assistant. Speaker labels are not required."
+  # - General: "You are a professional transcription assistant."
+  content: "You are a professional transcription assistant."
+
+# Audio Configuration
+audio:
+  sample_rate: 24000
+  format: "wav"
+  max_duration: 600  # Maximum audio duration in seconds
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "json"
+
+# CORS Configuration (for browser clients)
+cors:
+  enabled: true
+  allow_origins:
+    - "*"
+  allow_methods:
+    - "*"
+  allow_headers:
+    - "*"

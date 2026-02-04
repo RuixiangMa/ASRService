@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asr-service"
+version = "1.0.0"
+description = "ASR WebSocket Service - Audio transcription via vLLM OpenAI-compatible API."
+requires-python = ">=3.10"
+dependencies = [
+    "aiohttp>=3.9.0",
+    "pyyaml>=6.0",
+    "starlette>=0.27.0",
+    "structlog>=24.0.0",
+    "uvicorn[standard]>=0.23.0",
+    "websockets>=11.0.0",
+]
+
+[project.scripts]
+asr = "asr_service.__main__:cli_main"
+asr-client = "asr_service.cli.client:entry_point"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["asr_service*"]
